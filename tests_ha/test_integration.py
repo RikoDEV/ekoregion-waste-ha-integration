@@ -155,6 +155,7 @@ async def test_duplicate_and_reconfigure(hass: HomeAssistant, site) -> None:
 
 
 async def test_entities(hass: HomeAssistant, site, freezer) -> None:
+    freezer.move_to("2027-05-03 20:00:00+02:00")  # no regular check before midnight
     await add_entry(hass)
     # Monday 3 May 2027; bio is collected on 4(wt)
     state = hass.states.get("calendar.dom_waste_collection")
