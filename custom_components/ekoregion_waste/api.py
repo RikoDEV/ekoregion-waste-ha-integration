@@ -115,7 +115,7 @@ class EkoRegionClient:
                     if response.status in (404, 410):
                         raise EkoRegionNotFoundError(f"{url} does not exist")
                     response.raise_for_status()
-                    if (response.content_length or 0) > _MAX_PDF_SIZE:
+                    if int(response.headers.get("Content-Length", 0)) > _MAX_PDF_SIZE:
                         raise EkoRegionConnectionError(f"{url} is too large")
                     return Document(
                         url,
