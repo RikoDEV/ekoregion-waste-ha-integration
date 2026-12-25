@@ -40,4 +40,8 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install pytest-homeassistant-custom-component "pypdf>=7.4.2"
+      # pip alone picks newer Bluetooth libraries than this Home Assistant supports
+      - run: >-
+          pip install habluetooth bleak
+          -c "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__path__[0]) / "package_constraints.txt")')"
       - run: python -m pytest tests_ha

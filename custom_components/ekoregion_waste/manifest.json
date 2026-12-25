@@ -1,6 +1,9 @@
 {
   "domain": "ekoregion_waste",
   "name": "Eko-Region Waste Calendar",
+  "categories": [
+    "local_services"
+  ],
   "codeowners": [],
   "config_flow": true,
   "documentation": "https://github.com/RikoDEV/ekoregion-waste-ha-integration",
