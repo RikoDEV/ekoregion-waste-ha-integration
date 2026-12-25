@@ -14,6 +14,8 @@ dates from it and checks for changes on its own.
 [![Home Assistant: 2026.3+](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-blue.svg)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RikoDEV&repository=ekoregion-waste-ha-integration&category=integration)
+
 [Quick start](#quick-start) · [Entities](#entities) · [Reminder](#evening-reminder) · [How it works](#how-it-works) · [Polski](README_pl.md)
 
 </div>
@@ -37,14 +39,17 @@ dates from it and checks for changes on its own.
 
 ## Quick start
 
-1. In HACS open the menu (⋮) → **Custom repositories**, add
-   `https://github.com/RikoDEV/ekoregion-waste-ha-integration` as an **Integration** and download it.
+1. Click the button at the top of this page, then **Download** in HACS. If HACS answers "Repository
+   not found", open its menu (⋮) → **Custom repositories** and add
+   `https://github.com/RikoDEV/ekoregion-waste-ha-integration` as an **Integration**.
    To install by hand, copy `custom_components/ekoregion_waste` to `config/custom_components/`.
 2. Restart Home Assistant.
-3. Go to **Settings** → **Devices & services** → **Add integration** → **Eko-Region Waste
+3. Press the button below, or go to **Settings** → **Devices & services** → **Add integration** → **Eko-Region Waste
    Calendar** and choose your location.
 4. For more locations press **Add location** on the integration page. The menu beside a location
    changes or deletes it.
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ekoregion_waste)
 
 ## Entities
 

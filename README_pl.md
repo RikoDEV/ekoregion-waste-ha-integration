@@ -9,6 +9,13 @@
 Wybierz gminę, miejscowość i ulicę. Integracja znajdzie harmonogram PDF, odczyta z niego terminy
 i sama będzie sprawdzać zmiany.
 
+[![Validate](https://github.com/RikoDEV/ekoregion-waste-ha-integration/actions/workflows/validate.yaml/badge.svg)](https://github.com/RikoDEV/ekoregion-waste-ha-integration/actions/workflows/validate.yaml)
+[![HACS: Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz)
+[![Home Assistant: 2026.3+](https://img.shields.io/badge/Home%20Assistant-2026.3%2B-blue.svg)](https://www.home-assistant.io)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[![Open your Home Assistant instance and open this repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RikoDEV&repository=ekoregion-waste-ha-integration&category=integration)
+
 [Szybki start](#szybki-start) · [Encje](#encje) · [Przypomnienie](#wieczorne-przypomnienie) · [Jak to działa](#jak-to-działa) · [English](README.md)
 
 </div>
@@ -32,14 +39,17 @@ i sama będzie sprawdzać zmiany.
 
 ## Szybki start
 
-1. W HACS otwórz menu (⋮) → **Niestandardowe repozytoria**, dodaj
-   `https://github.com/RikoDEV/ekoregion-waste-ha-integration` jako **Integracja** i pobierz.
+1. Kliknij przycisk na górze strony, a potem **Pobierz** w HACS. Jeśli HACS nie znajdzie
+   repozytorium, otwórz menu (⋮) → **Niestandardowe repozytoria** i dodaj
+   `https://github.com/RikoDEV/ekoregion-waste-ha-integration` jako **Integracja**.
    Instalacja ręczna: skopiuj `custom_components/ekoregion_waste` do `config/custom_components/`.
 2. Uruchom ponownie Home Assistant.
-3. Otwórz **Ustawienia** → **Urządzenia oraz usługi** → **Dodaj integrację** → **Eko-Region Waste
+3. Naciśnij przycisk poniżej albo otwórz **Ustawienia** → **Urządzenia oraz usługi** → **Dodaj integrację** → **Eko-Region Waste
    Calendar** i wybierz lokalizację.
 4. Kolejne miejsca dodasz przyciskiem **Dodaj lokalizację** na stronie integracji. Menu obok
    lokalizacji pozwala ją zmienić lub usunąć.
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ekoregion_waste)
 
 ## Encje
 
