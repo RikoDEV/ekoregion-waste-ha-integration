@@ -1,0 +1,12 @@
+{
+  "domain": "ekoregion_waste",
+  "name": "Eko-Region Waste Calendar",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/RikoDEV/ekoregion-waste-ha-integration",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/RikoDEV/ekoregion-waste-ha-integration/issues",
+  "requirements": ["pypdf>=7.4.2"],
+  "version": "1.0.0"
+}

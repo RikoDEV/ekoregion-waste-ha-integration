@@ -1,0 +1,71 @@
+blueprint:
+  name: Eko-Region - waste reminder / przypomnienie o odpadach
+  description: >-
+    Sends one message in the evening before a collection, with everything that
+    is collected the next day. / Wysyła wieczorem jedną wiadomość z listą
+    odpadów odbieranych następnego dnia.
+  domain: automation
+  source_url: https://github.com/RikoDEV/ekoregion-waste-ha-integration/blob/main/blueprints/automation/ekoregion_waste/reminder.yaml
+  homeassistant:
+    min_version: 2026.3.0
+  input:
+    pickup_tomorrow:
+      name: Pickup tomorrow / Odbiór jutro
+      selector:
+        entity:
+          filter:
+            - integration: ekoregion_waste
+              domain: binary_sensor
+    time:
+      name: Time / Godzina
+      default: "19:00:00"
+      selector:
+        time:
+    title:
+      name: Title / Tytuł
+      default: Jutro odbiór odpadów
+      selector:
+        text:
+    notify_entities:
+      name: Notify / Powiadom
+      description: Notify entities, for example of the mobile app.
+      default: []
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: notify
+    actions:
+      name: Additional actions / Dodatkowe akcje
+      description: "The variable `waste` holds the list as text."
+      default: []
+      selector:
+        action:
+
+mode: single
+
+variables:
+  pickup_sensor: !input pickup_tomorrow
+  targets: !input notify_entities
+  waste: "{{ state_attr(pickup_sensor, 'waste_names') | default([], true) | join(', ') }}"
+
+triggers:
+  - trigger: time
+    at: !input time
+
+conditions:
+  - condition: state
+    entity_id: !input pickup_tomorrow
+    state: "on"
+
+actions:
+  - if: "{{ targets | count > 0 }}"
+    then:
+      - action: notify.send_message
+        target:
+          entity_id: !input notify_entities
+        data:
+          title: !input title
+          message: "{{ waste }}"
+  - choose: []
+    default: !input actions

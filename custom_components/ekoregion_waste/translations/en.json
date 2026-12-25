@@ -1,0 +1,250 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Eko-Region Waste Calendar",
+        "description": "Choose the municipality. The list comes from eko-region.pl.",
+        "data": {
+          "municipality": "Municipality"
+        }
+      },
+      "locality": {
+        "title": "Locality",
+        "description": "Choose the locality, or the street if the town lists its streets here. Municipality: {municipality}.",
+        "data": {
+          "locality": "Locality or street"
+        }
+      },
+      "street": {
+        "title": "Street",
+        "description": "{locality} has separate calendars for its streets.",
+        "data": {
+          "street": "Street"
+        }
+      },
+      "property_type": {
+        "title": "Property type",
+        "description": "There are separate calendars for homes and for other properties (businesses, holiday homes).",
+        "data": {
+          "property_type": "Property type"
+        }
+      },
+      "variant": {
+        "title": "Calendar",
+        "description": "The document has several calendars, usually for different collection frequencies. Choose the one from your agreement.",
+        "data": {
+          "page": "Calendar"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "{address}: read {count} collection dates for {year}.",
+        "data": {
+          "name": "Name",
+          "scan_interval": "Check interval"
+        },
+        "data_description": {
+          "name": "Used as the device name.",
+          "scan_interval": "How often the website is checked. An unchanged calendar is not downloaded again."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to eko-region.pl. Try again later.",
+      "no_calendars": "The website has no calendars for this place."
+    },
+    "abort": {
+      "cannot_connect": "Cannot connect to eko-region.pl. Try again later.",
+      "no_calendars": "The website has no calendars for this place.",
+      "unreadable": "The calendar has an unknown layout and cannot be read: {url}",
+      "already_configured": "The integration is already set up. Add more locations from the integration page."
+    }
+  },
+  "config_subentries": {
+    "location": {
+      "initiate_flow": {
+        "user": "Add location",
+        "reconfigure": "Reconfigure location"
+      },
+      "entry_type": "Location",
+      "step": {
+        "user": {
+          "title": "Eko-Region Waste Calendar",
+          "description": "Choose the municipality. The list comes from eko-region.pl.",
+          "data": {
+            "municipality": "Municipality"
+          }
+        },
+        "reconfigure": {
+          "title": "Eko-Region Waste Calendar",
+          "description": "Choose the municipality. The list comes from eko-region.pl.",
+          "data": {
+            "municipality": "Municipality"
+          }
+        },
+        "locality": {
+          "title": "Locality",
+          "description": "Choose the locality, or the street if the town lists its streets here. Municipality: {municipality}.",
+          "data": {
+            "locality": "Locality or street"
+          }
+        },
+        "street": {
+          "title": "Street",
+          "description": "{locality} has separate calendars for its streets.",
+          "data": {
+            "street": "Street"
+          }
+        },
+        "property_type": {
+          "title": "Property type",
+          "description": "There are separate calendars for homes and for other properties (businesses, holiday homes).",
+          "data": {
+            "property_type": "Property type"
+          }
+        },
+        "variant": {
+          "title": "Calendar",
+          "description": "The document has several calendars, usually for different collection frequencies. Choose the one from your agreement.",
+          "data": {
+            "page": "Calendar"
+          }
+        },
+        "settings": {
+          "title": "Settings",
+          "description": "{address}: read {count} collection dates for {year}.",
+          "data": {
+            "name": "Name",
+            "scan_interval": "Check interval"
+          },
+          "data_description": {
+            "name": "Used as the device name.",
+            "scan_interval": "How often the website is checked. An unchanged calendar is not downloaded again."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Cannot connect to eko-region.pl. Try again later.",
+        "no_calendars": "The website has no calendars for this place."
+      },
+      "abort": {
+        "cannot_connect": "Cannot connect to eko-region.pl. Try again later.",
+        "no_calendars": "The website has no calendars for this place.",
+        "unreadable": "The calendar has an unknown layout and cannot be read: {url}",
+        "location_exists": "This location is already added.",
+        "reconfigure_successful": "Reconfiguration was successful"
+      }
+    }
+  },
+  "selector": {
+    "property_type": {
+      "options": {
+        "residential": "Residential",
+        "non_residential": "Non-residential"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "pickup_today": {
+        "name": "Pickup today"
+      },
+      "pickup_tomorrow": {
+        "name": "Pickup tomorrow"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Check for changes"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "Waste collection",
+        "state_attributes": {
+          "waste": {
+            "name": "Waste",
+            "state": {
+              "metals_plastics": "Metals and plastics",
+              "paper": "Paper",
+              "glass": "Glass",
+              "bio": "Bio",
+              "mixed": "Mixed waste",
+              "ash": "Ash",
+              "bulky": "Bulky waste"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "schedule_change": {
+        "name": "Schedule change",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_year": "New year published",
+              "updated": "Dates changed"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_pickup": {
+        "name": "Next pickup"
+      },
+      "next_pickup_waste": {
+        "name": "Next pickup waste"
+      },
+      "days_to_pickup": {
+        "name": "Days to pickup"
+      },
+      "valid_until": {
+        "name": "Schedule valid until"
+      },
+      "last_check": {
+        "name": "Last check"
+      },
+      "next_metals_plastics": {
+        "name": "Metals and plastics"
+      },
+      "next_paper": {
+        "name": "Paper"
+      },
+      "next_glass": {
+        "name": "Glass"
+      },
+      "next_bio": {
+        "name": "Bio"
+      },
+      "next_mixed": {
+        "name": "Mixed waste"
+      },
+      "next_ash": {
+        "name": "Ash"
+      },
+      "next_bulky": {
+        "name": "Bulky waste"
+      }
+    }
+  },
+  "issues": {
+    "location_not_found": {
+      "title": "{location}: calendar not found on eko-region.pl",
+      "description": "The website no longer lists a calendar for {location}. The last known dates are kept. If the name changed there, reconfigure the location."
+    },
+    "calendar_unreadable": {
+      "title": "{location}: the new calendar cannot be read",
+      "description": "The calendar published for {location} has an unknown layout, so the last known dates are kept. Check the [document]({url}) and report it to the integration's author."
+    },
+    "calendar_warnings": {
+      "title": "{location}: check some dates",
+      "description": "Some entries of the [calendar]({url}) are unclear or contradict each other:\n\n{details}\n\nPlease compare these dates with the document."
+    },
+    "calendar_expired": {
+      "title": "{location}: no calendar for {year}",
+      "description": "Eko-Region has not published a calendar for {location} for {year} yet. It is added automatically as soon as it appears."
+    }
+  }
+}

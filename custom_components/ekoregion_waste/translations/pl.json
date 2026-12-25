@@ -1,0 +1,250 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kalendarz odpadów Eko-Region",
+        "description": "Wybierz gminę. Lista pochodzi z eko-region.pl.",
+        "data": {
+          "municipality": "Gmina"
+        }
+      },
+      "locality": {
+        "title": "Miejscowość",
+        "description": "Wybierz miejscowość albo ulicę, jeśli miasto podaje tu ulice. Gmina: {municipality}.",
+        "data": {
+          "locality": "Miejscowość lub ulica"
+        }
+      },
+      "street": {
+        "title": "Ulica",
+        "description": "{locality} ma osobne harmonogramy dla ulic.",
+        "data": {
+          "street": "Ulica"
+        }
+      },
+      "property_type": {
+        "title": "Rodzaj nieruchomości",
+        "description": "Są osobne harmonogramy dla nieruchomości zamieszkałych i niezamieszkałych (firmy, domki letniskowe).",
+        "data": {
+          "property_type": "Rodzaj nieruchomości"
+        }
+      },
+      "variant": {
+        "title": "Harmonogram",
+        "description": "Dokument zawiera kilka harmonogramów, zwykle dla różnej częstotliwości odbioru. Wybierz ten ze swojej umowy.",
+        "data": {
+          "page": "Harmonogram"
+        }
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "description": "{address}: odczytano {count} terminów odbioru na rok {year}.",
+        "data": {
+          "name": "Nazwa",
+          "scan_interval": "Częstotliwość sprawdzania"
+        },
+        "data_description": {
+          "name": "Używana jako nazwa urządzenia.",
+          "scan_interval": "Jak często sprawdzać stronę. Niezmieniony harmonogram nie jest pobierany ponownie."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć się z eko-region.pl. Spróbuj ponownie później.",
+      "no_calendars": "Strona nie ma harmonogramów dla tego miejsca."
+    },
+    "abort": {
+      "cannot_connect": "Nie można połączyć się z eko-region.pl. Spróbuj ponownie później.",
+      "no_calendars": "Strona nie ma harmonogramów dla tego miejsca.",
+      "unreadable": "Harmonogram ma nieznany układ i nie można go odczytać: {url}",
+      "already_configured": "Integracja jest już skonfigurowana. Kolejne lokalizacje dodasz na stronie integracji."
+    }
+  },
+  "config_subentries": {
+    "location": {
+      "initiate_flow": {
+        "user": "Dodaj lokalizację",
+        "reconfigure": "Zmień lokalizację"
+      },
+      "entry_type": "Lokalizacja",
+      "step": {
+        "user": {
+          "title": "Kalendarz odpadów Eko-Region",
+          "description": "Wybierz gminę. Lista pochodzi z eko-region.pl.",
+          "data": {
+            "municipality": "Gmina"
+          }
+        },
+        "reconfigure": {
+          "title": "Kalendarz odpadów Eko-Region",
+          "description": "Wybierz gminę. Lista pochodzi z eko-region.pl.",
+          "data": {
+            "municipality": "Gmina"
+          }
+        },
+        "locality": {
+          "title": "Miejscowość",
+          "description": "Wybierz miejscowość albo ulicę, jeśli miasto podaje tu ulice. Gmina: {municipality}.",
+          "data": {
+            "locality": "Miejscowość lub ulica"
+          }
+        },
+        "street": {
+          "title": "Ulica",
+          "description": "{locality} ma osobne harmonogramy dla ulic.",
+          "data": {
+            "street": "Ulica"
+          }
+        },
+        "property_type": {
+          "title": "Rodzaj nieruchomości",
+          "description": "Są osobne harmonogramy dla nieruchomości zamieszkałych i niezamieszkałych (firmy, domki letniskowe).",
+          "data": {
+            "property_type": "Rodzaj nieruchomości"
+          }
+        },
+        "variant": {
+          "title": "Harmonogram",
+          "description": "Dokument zawiera kilka harmonogramów, zwykle dla różnej częstotliwości odbioru. Wybierz ten ze swojej umowy.",
+          "data": {
+            "page": "Harmonogram"
+          }
+        },
+        "settings": {
+          "title": "Ustawienia",
+          "description": "{address}: odczytano {count} terminów odbioru na rok {year}.",
+          "data": {
+            "name": "Nazwa",
+            "scan_interval": "Częstotliwość sprawdzania"
+          },
+          "data_description": {
+            "name": "Używana jako nazwa urządzenia.",
+            "scan_interval": "Jak często sprawdzać stronę. Niezmieniony harmonogram nie jest pobierany ponownie."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Nie można połączyć się z eko-region.pl. Spróbuj ponownie później.",
+        "no_calendars": "Strona nie ma harmonogramów dla tego miejsca."
+      },
+      "abort": {
+        "cannot_connect": "Nie można połączyć się z eko-region.pl. Spróbuj ponownie później.",
+        "no_calendars": "Strona nie ma harmonogramów dla tego miejsca.",
+        "unreadable": "Harmonogram ma nieznany układ i nie można go odczytać: {url}",
+        "location_exists": "Ta lokalizacja jest już dodana.",
+        "reconfigure_successful": "Ponowna konfiguracja powiodła się"
+      }
+    }
+  },
+  "selector": {
+    "property_type": {
+      "options": {
+        "residential": "Zamieszkała",
+        "non_residential": "Niezamieszkała"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "pickup_today": {
+        "name": "Odbiór dzisiaj"
+      },
+      "pickup_tomorrow": {
+        "name": "Odbiór jutro"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Sprawdź zmiany"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "Odbiór odpadów",
+        "state_attributes": {
+          "waste": {
+            "name": "Odpady",
+            "state": {
+              "metals_plastics": "Metale i tworzywa sztuczne",
+              "paper": "Papier",
+              "glass": "Szkło",
+              "bio": "Bio",
+              "mixed": "Zmieszane",
+              "ash": "Popiół",
+              "bulky": "Wielkogabaryty"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "schedule_change": {
+        "name": "Zmiana harmonogramu",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_year": "Opublikowano nowy rok",
+              "updated": "Zmieniono terminy"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_pickup": {
+        "name": "Następny odbiór"
+      },
+      "next_pickup_waste": {
+        "name": "Następne odpady"
+      },
+      "days_to_pickup": {
+        "name": "Dni do odbioru"
+      },
+      "valid_until": {
+        "name": "Harmonogram ważny do"
+      },
+      "last_check": {
+        "name": "Ostatnie sprawdzenie"
+      },
+      "next_metals_plastics": {
+        "name": "Metale i tworzywa sztuczne"
+      },
+      "next_paper": {
+        "name": "Papier"
+      },
+      "next_glass": {
+        "name": "Szkło"
+      },
+      "next_bio": {
+        "name": "Bio"
+      },
+      "next_mixed": {
+        "name": "Zmieszane"
+      },
+      "next_ash": {
+        "name": "Popiół"
+      },
+      "next_bulky": {
+        "name": "Wielkogabaryty"
+      }
+    }
+  },
+  "issues": {
+    "location_not_found": {
+      "title": "{location}: brak harmonogramu na eko-region.pl",
+      "description": "Strona nie podaje już harmonogramu dla {location}. Ostatnie znane terminy zostają zachowane. Jeśli zmieniła się nazwa, skonfiguruj lokalizację ponownie."
+    },
+    "calendar_unreadable": {
+      "title": "{location}: nie można odczytać nowego harmonogramu",
+      "description": "Harmonogram opublikowany dla {location} ma nieznany układ, więc zachowano ostatnie znane terminy. Sprawdź [dokument]({url}) i zgłoś to autorowi integracji."
+    },
+    "calendar_warnings": {
+      "title": "{location}: sprawdź niektóre terminy",
+      "description": "Niektóre wpisy [harmonogramu]({url}) są niejasne lub sprzeczne:\n\n{details}\n\nPorównaj te terminy z dokumentem."
+    },
+    "calendar_expired": {
+      "title": "{location}: brak harmonogramu na {year}",
+      "description": "Eko-Region nie opublikował jeszcze harmonogramu dla {location} na {year} r. Zostanie dodany automatycznie, gdy się pojawi."
+    }
+  }
+}

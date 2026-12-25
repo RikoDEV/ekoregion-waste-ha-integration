@@ -1,0 +1,25 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "pickup_today": { "default": "mdi:trash-can-outline", "state": { "on": "mdi:trash-can" } },
+      "pickup_tomorrow": { "default": "mdi:trash-can-outline", "state": { "on": "mdi:trash-can" } }
+    },
+    "button": { "refresh": { "default": "mdi:refresh" } },
+    "calendar": { "schedule": { "default": "mdi:trash-can-outline" } },
+    "event": { "schedule_change": { "default": "mdi:calendar-sync" } },
+    "sensor": {
+      "next_pickup": { "default": "mdi:dump-truck" },
+      "next_pickup_waste": { "default": "mdi:delete-variant" },
+      "days_to_pickup": { "default": "mdi:calendar-clock" },
+      "valid_until": { "default": "mdi:calendar-end" },
+      "last_check": { "default": "mdi:cloud-check-outline" },
+      "next_metals_plastics": { "default": "mdi:bottle-soda-outline" },
+      "next_paper": { "default": "mdi:newspaper-variant-outline" },
+      "next_glass": { "default": "mdi:bottle-wine-outline" },
+      "next_bio": { "default": "mdi:leaf" },
+      "next_mixed": { "default": "mdi:trash-can" },
+      "next_ash": { "default": "mdi:fireplace" },
+      "next_bulky": { "default": "mdi:sofa" }
+    }
+  }
+}
